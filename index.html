@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile Card Generator — Tech Coders</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Profile Card Generator</h1>
+    <p>Create double-sided ID cards in seconds — <strong>Tech Coders</strong></p>
+  </header>
+
+  <main class="main">
+    <!-- FORM AREA -->
+    <section id="formSection" class="form-area">
+      <form id="profileForm" class="card glass">
+        <div class="avatar-drop">
+          <div id="previewAvatar" class="avatar circle">TC</div>
+          <input id="imageInput" name="image" type="file" accept="image/*" />
+        </div>
+
+        <div class="fields">
+          <label>
+            <span>Full name</span>
+            <input id="fullName" name="fullName" type="text" placeholder="Ali Khan" required />
+          </label>
+
+          <label>
+            <span>Role / Job Title</span>
+            <input id="role" name="role" type="text" placeholder="Senior Developer" />
+          </label>
+
+          <label>
+            <span>Date of birth</span>
+            <input id="dob" name="dob" type="date" />
+          </label>
+
+          <label>
+            <span>Contact number</span>
+            <input id="phone" name="phone" type="text" placeholder="+92 300 1234567" />
+          </label>
+
+          <label>
+            <span>Email</span>
+            <input id="email" name="email" type="email" placeholder="you@example.com" />
+          </label>
+
+          <label>
+            <span>Short bio</span>
+            <textarea id="bio" name="bio" placeholder="A short description..."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Generate Cards</button>
+            <button type="button" id="resetBtn" class="btn ghost">Clear</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- PREVIEW AREA -->
+    <section id="cardsSection" class="preview-area hidden">
+      <div id="cardsWrap" class="cards-wrap">
+        <!-- FRONT -->
+        <div id="frontCard" class="id-card glass animate-card">
+          <div class="card-top">
+            <div class="logo">Tech Coders</div>
+            <div id="frontAvatar" class="avatar-lg circle">TC</div>
+          </div>
+          <div class="card-body">
+            <h2 id="cName">Full Name</h2>
+            <div id="cRole" class="muted">Job Title</div>
+            <div class="info-row">
+              <div class="info-pill"><span>📅</span> <span id="cDob">DOB</span></div>
+              <div class="info-pill"><span>✉️</span> <span id="cEmail">email@example.com</span></div>
+            </div>
+            <div class="info-row">
+              <div class="info-pill full"><span></span> <span id="cPhone">+00 000 0000</span></div>
+            </div>
+            <p id="cBio" class="bio">Short bio goes here.</p>
+          </div>
+        </div>
+
+        <!-- BACK -->
+        <div id="backCard" class="id-card glass animate-card">
+          <div class="card-top compact">
+            <div class="logo small">Tech Coders</div>
+          </div>
+          <div class="card-body">
+            <h3>Terms &amp; Conditions</h3>
+            <ol class="terms">
+              <li>Employee must carry this card while on duty.</li>
+              <li>If lost, report immediately to HR.</li>
+              <li>Card remains property of Tech Coders.</li>
+            </ol>
+
+            <div class="sig-qr">
+              <div class="signature">
+                <div class="sig-line"></div>
+                <div class="sig-label">Your signature</div>
+              </div>
+              <div class="qr">
+                <canvas id="qrCanvas" width="100" height="100"></canvas>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div>Issue: <span id="issueDate"></span></div>
+              <div>Expire: <span id="expiryDate"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="after-actions">
+        <button id="editBtn" class="btn ghost"> Edit</button>
+        
+      </div>
+    </section>
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
